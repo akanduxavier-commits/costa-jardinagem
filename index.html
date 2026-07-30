@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Costa Jardinagem — Paisagismo &amp; Jardins de Excelência</title>
+<meta name="description" content="Costa Jardinagem: paisagismo, manutenção de jardins, poda de árvores e soluções completas para transformar qualquer espaço. Orçamento gratuito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#173C2E;
+  --forest-deep:#0E2820;
+  --olive:#6B7B4A;
+  --beige:#F4EFE3;
+  --beige-warm:#EDE5D3;
+  --charcoal:#221F1A;
+  --gold:#C6A24D;
+  --gold-soft:#DCC087;
+  --white:#FFFFFF;
+  --ink:#22201C;
+  --serif:'Fraunces', serif;
+  --sans:'Manrope', sans-serif;
+  --ease:cubic-bezier(.22,.9,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--beige);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+.container{
+  width:100%;
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 32px;
+}
+@media(max-width:640px){.container{padding:0 22px;}}
+
+::selection{background:var(--gold-soft);color:var(--forest-deep);}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+
+/* Scroll progress */
+#progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--olive));
+  z-index:9999;transition:width .1s linear;
+}
+
+/* Loader */
+#loader{
+  position:fixed;inset:0;background:var(--forest-deep);z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .8s var(--ease), visibility .8s var(--ease);
+}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-mark{
+  font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--gold-soft);
+  letter-spacing:.02em;
+  position:relative;
+}
+.loader-mark::after{
+  content:'';position:absolute;left:0;bottom:-10px;height:1px;width:100%;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  animation:loadline 1.4s var(--ease) forwards .2s;
+}
+@keyframes loadline{to{transform:scaleX(1);}}
+
+/* Floating leaves */
+.leaf-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;}
+.leaf{
+  position:absolute;opacity:.55;
+  animation:drift linear infinite;
+}
+@keyframes drift{
+  0%{transform:translateY(-10%) translateX(0) rotate(0deg);}
+  100%{transform:translateY(120vh) translateX(40px) rotate(300deg);}
+}
+
+/* Navbar */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:22px 0;
+  transition:all .5s var(--ease);
+}
+header.scrolled{
+  padding:14px 0;
+  background:rgba(244,239,227,.82);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 1px 0 rgba(34,32,26,.06);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{
+  font-family:var(--serif);font-weight:600;font-size:1.35rem;
+  color:var(--white);letter-spacing:.01em;
+  display:flex;align-items:center;gap:8px;
+  transition:color .5s var(--ease);
+}
+header.scrolled .logo{color:var(--forest-deep);}
+.logo svg{width:26px;height:26px;}
+.nav-links{display:flex;gap:38px;align-items:center;}
+.nav-links a{
+  font-size:.88rem;font-weight:500;color:rgba(255,255,255,.88);
+  position:relative;padding:4px 0;transition:color .4s;
+}
+header.scrolled .nav-links a{color:var(--ink);}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+  transition:width .35s var(--ease);
+}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  padding:11px 24px;border-radius:100px;
+  background:var(--gold);color:var(--forest-deep);
+  font-weight:700;font-size:.85rem;letter-spacing:.01em;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  box-shadow:0 8px 20px -8px rgba(198,162,77,.7);
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(198,162,77,.85);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;width:26px;}
+.nav-toggle span{height:2px;background:var(--white);border-radius:2px;transition:.3s;}
+header.scrolled .nav-toggle span{background:var(--ink);}
+
+@media(max-width:900px){
+  .nav-links{
+    position:fixed;inset:0 0 0 auto;width:min(78vw,340px);height:100vh;
+    background:var(--forest-deep);flex-direction:column;justify-content:center;
+    padding:40px;gap:28px;transform:translateX(100%);transition:transform .5s var(--ease);
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{color:var(--beige) !important;font-size:1.1rem;}
+  .nav-cta{margin-top:10px;}
+  .nav-toggle{display:flex;}
+}
+
+/* HERO */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:flex-end;
+  overflow:hidden;background:var(--forest-deep);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=2400&auto=format&fit=crop');
+  background-size:cover;background-position:center;
+  transform:scale(1.12);
+  animation:heroin 2.4s var(--ease) forwards;
+}
+@keyframes heroin{to{transform:scale(1);}}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(14,40,32,.55) 0%, rgba(14,40,32,.35) 35%, rgba(14,40,32,.85) 100%),
+    linear-gradient(90deg, rgba(14,40,32,.75) 0%, rgba(14,40,32,.15) 55%);
+}
+.hero-content{
+  position:relative;z-index:3;width:100%;
+  padding:0 32px 100px;
+  max-width:1240px;margin:0 auto;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--gold-soft);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:600;margin-bottom:26px;
+  opacity:0;animation:riseIn .9s var(--ease) forwards .5s;
+}
+.hero-eyebrow::before{content:'';width:34px;height:1px;background:var(--gold-soft);}
+.hero h1{
+  font-family:var(--serif);font-weight:450;font-style:italic;
+  font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1.03;color:var(--white);
+  max-width:15ch;letter-spacing:-.01em;
+  opacity:0;animation:riseIn 1s var(--ease) forwards .68s;
+}
+.hero p{
+  margin-top:26px;font-size:1.13rem;line-height:1.6;color:rgba(255,255,255,.82);
+  max-width:44ch;font-weight:400;
+  opacity:0;animation:riseIn 1s var(--ease) forwards .88s;
+}
+.hero-actions{
+  display:flex;gap:18px;margin-top:44px;flex-wrap:wrap;
+  opacity:0;animation:riseIn 1s var(--ease) forwards 1.08s;
+}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:17px 30px;border-radius:100px;font-weight:700;font-size:.92rem;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease), background .4s;
+  white-space:nowrap;
+}
+.btn-primary{
+  background:var(--gold);color:var(--forest-deep);
+  box-shadow:0 14px 30px -10px rgba(198,162,77,.65);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 36px -8px rgba(198,162,77,.8);}
+.btn-ghost{
+  background:rgba(255,255,255,.08);color:var(--white);
+  border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px);}
+.btn-ghost svg,.btn-primary svg{width:18px;height:18px;flex-shrink:0;}
+
+.scroll-cue{
+  position:absolute;right:40px;bottom:44px;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:rgba(255,255,255,.65);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+}
+.scroll-cue .line{width:1px;height:52px;background:linear-gradient(180deg,rgba(255,255,255,.7),transparent);
+  position:relative;overflow:hidden;}
+.scroll-cue .line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--gold);
+  animation:cue 2.2s ease-in-out infinite;}
+@keyframes cue{50%{top:100%;}100%{top:100%;}}
+@media(max-width:900px){.scroll-cue{display:none;}}
+
+/* Section generic */
+section{position:relative;}
+.section-pad{padding:130px 0;}
+@media(max-width:768px){.section-pad{padding:88px 0;}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.2em;
+  text-transform:uppercase;font-weight:700;color:var(--olive);margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--olive);}
+.dark .eyebrow{color:var(--gold-soft);}
+.dark .eyebrow::before{background:var(--gold-soft);}
+h2.headline{
+  font-family:var(--serif);font-weight:450;font-size:clamp(2.1rem,4.2vw,3.4rem);
+  line-height:1.08;letter-spacing:-.01em;color:var(--forest-deep);
+}
+.dark h2.headline{color:var(--white);}
+h2.headline em{font-style:italic;color:var(--olive);}
+.dark h2.headline em{color:var(--gold-soft);}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-stagger > *{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal-stagger.in > *{opacity:1;transform:translateY(0);}
+.reveal-stagger.in > *:nth-child(1){transition-delay:.05s;}
+.reveal-stagger.in > *:nth-child(2){transition-delay:.15s;}
+.reveal-stagger.in > *:nth-child(3){transition-delay:.25s;}
+.reveal-stagger.in > *:nth-child(4){transition-delay:.35s;}
+.reveal-stagger.in > *:nth-child(5){transition-delay:.45s;}
+.reveal-stagger.in > *:nth-child(6){transition-delay:.55s;}
+.reveal-stagger.in > *:nth-child(7){transition-delay:.65s;}
+.reveal-stagger.in > *:nth-child(8){transition-delay:.75s;}
+
+/* ===== ABOUT ===== */
+.about{background:var(--beige);}
+.about-grid{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center;
+}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:50px;}}
+.about-media{position:relative;}
+.about-media .frame{
+  border-radius:28px;overflow:hidden;position:relative;
+  box-shadow:0 40px 80px -30px rgba(23,60,46,.35);
+}
+.about-media img{
+  width:100%;height:560px;object-fit:cover;
+  transition:transform 1.2s var(--ease);
+}
+.about-media:hover img{transform:scale(1.06);}
+.about-badge{
+  position:absolute;left:-30px;bottom:-30px;
+  background:var(--forest-deep);color:var(--white);
+  border-radius:20px;padding:26px 30px;width:190px;
+  box-shadow:0 26px 50px -18px rgba(14,40,32,.55);
+}
+@media(max-width:640px){.about-badge{left:10px;bottom:-24px;padding:18px 20px;width:150px;}}
+.about-badge .num{font-family:var(--serif);font-style:italic;font-size:2.4rem;color:var(--gold-soft);line-height:1;}
+.about-badge .lbl{font-size:.72rem;letter-spacing:.06em;margin-top:8px;color:rgba(255,255,255,.75);}
+
+.about-text p{font-size:1.05rem;line-height:1.85;color:#4b473d;margin-top:20px;}
+.about-text p:first-of-type{margin-top:26px;}
+.stat-row{display:flex;gap:0;margin-top:52px;border-top:1px solid rgba(34,32,26,.12);padding-top:36px;flex-wrap:wrap;}
+.stat{flex:1;min-width:120px;}
+.stat .n{font-family:var(--serif);font-style:italic;font-size:2.6rem;color:var(--forest-deep);}
+.stat .n .plus{color:var(--gold);}
+.stat .l{font-size:.8rem;color:#77715f;margin-top:6px;letter-spacing:.02em;}
+
+/* ===== SERVICES — bento ===== */
+.services{background:var(--forest-deep);color:var(--white);position:relative;overflow:hidden;}
+.services::before{
+  content:'';position:absolute;top:-20%;right:-10%;width:60%;height:70%;
+  background:radial-gradient(circle,rgba(198,162,77,.13),transparent 70%);
+  pointer-events:none;
+}
+.bento{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:18px;margin-top:60px;
+}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.bento{grid-template-columns:1fr;grid-auto-rows:150px;}}
+.bcard{
+  grid-column:span 2;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);border-radius:22px;
+  padding:28px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+  transition:transform .5s var(--ease), background .5s var(--ease), border-color .5s;
+}
+.bcard.big{grid-column:span 2;grid-row:span 2;}
+.bcard.wide{grid-column:span 2;}
+@media(max-width:980px){.bcard,.bcard.big,.bcard.wide{grid-column:span 2;grid-row:auto;}}
+@media(max-width:560px){.bcard,.bcard.big,.bcard.wide{grid-column:span 1;}}
+.bcard:hover{transform:translateY(-6px);background:rgba(255,255,255,.075);border-color:rgba(198,162,77,.45);}
+.bcard .icon{width:40px;height:40px;color:var(--gold-soft);}
+.bcard h3{font-family:var(--serif);font-weight:450;font-size:1.28rem;margin-top:auto;}
+.bcard p{font-size:.85rem;color:rgba(255,255,255,.6);margin-top:8px;line-height:1.5;}
+.bcard .tag{position:absolute;top:24px;right:26px;font-size:.68rem;letter-spacing:.14em;color:rgba(255,255,255,.35);text-transform:uppercase;}
+
+/* ===== GALLERY masonry ===== */
+.gallery{background:var(--beige-warm);}
+.masonry{
+  columns:3 280px;column-gap:18px;margin-top:60px;
+}
+@media(max-width:768px){.masonry{columns:2 200px;}}
+.masonry figure{
+  break-inside:avoid;margin:0 0 18px;border-radius:20px;overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.masonry img{width:100%;display:block;transition:transform 1s var(--ease);}
+.masonry figure:hover img{transform:scale(1.08);}
+.masonry figcaption{
+  position:absolute;inset:auto 0 0 0;padding:22px 20px;
+  background:linear-gradient(0deg,rgba(14,40,32,.85),transparent);
+  color:var(--white);font-size:.85rem;font-weight:600;letter-spacing:.02em;
+  opacity:0;transform:translateY(10px);transition:.5s var(--ease);
+}
+.masonry figure:hover figcaption{opacity:1;transform:translateY(0);}
+
+/* ===== WHY CHOOSE — feature cards ===== */
+.why{background:var(--beige);}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px;
+}
+@media(max-width:900px){.feature-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.feature-grid{grid-template-columns:1fr;}}
+.fcard{
+  background:var(--white);border-radius:22px;padding:34px 28px;
+  box-shadow:0 20px 50px -30px rgba(23,60,46,.25);
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  border:1px solid rgba(23,60,46,.06);
+}
+.fcard:hover{transform:translateY(-8px);box-shadow:0 30px 60px -25px rgba(23,60,46,.35);}
+.fcard .check{
+  width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--forest),var(--olive));
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+}
+.fcard .check svg{width:22px;height:22px;color:var(--gold-soft);}
+.fcard h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--forest-deep);}
+.fcard p{font-size:.9rem;color:#6b6656;margin-top:10px;line-height:1.55;}
+
+/* ===== TESTIMONIALS ===== */
+.testi{background:var(--forest-deep);color:var(--white);}
+.testi-track{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px;
+}
+@media(max-width:980px){.testi-track{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto;}}
+.tcard{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:22px;padding:32px;display:flex;flex-direction:column;
+  transition:transform .5s var(--ease);
+}
+.tcard:hover{transform:translateY(-6px);}
+.stars{display:flex;gap:4px;color:var(--gold);}
+.stars svg{width:16px;height:16px;}
+.tcard p{margin-top:18px;font-size:.96rem;line-height:1.7;color:rgba(255,255,255,.82);font-style:italic;font-family:var(--serif);}
+.tcard .who{display:flex;align-items:center;gap:12px;margin-top:24px;}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold-soft),var(--olive));
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;color:var(--forest-deep);}
+.who .name{font-weight:700;font-size:.88rem;}
+.who .loc{font-size:.75rem;color:rgba(255,255,255,.5);}
+
+/* ===== FAQ ===== */
+.faq{background:var(--beige-warm);}
+.faq-wrap{max-width:820px;margin:60px auto 0;}
+.facc{border-bottom:1px solid rgba(34,32,26,.14);}
+.facc-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:26px 4px;text-align:left;font-family:var(--serif);font-size:1.15rem;color:var(--forest-deep);
+}
+.facc-q .plus{
+  width:30px;height:30px;border-radius:50%;border:1px solid var(--olive);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;position:relative;transition:.4s var(--ease);
+}
+.facc-q .plus::before,.facc-q .plus::after{content:'';position:absolute;background:var(--olive);transition:.4s var(--ease);}
+.facc-q .plus::before{width:11px;height:1.4px;}
+.facc-q .plus::after{width:1.4px;height:11px;}
+.facc.open .plus{background:var(--olive);transform:rotate(180deg);}
+.facc.open .plus::before,.facc.open .plus::after{background:var(--white);}
+.facc.open .plus::after{transform:scaleY(0);}
+.facc-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+.facc-a p{padding:0 4px 26px;font-size:.95rem;line-height:1.7;color:#6b6656;max-width:70ch;}
+
+/* ===== CONTACT ===== */
+.contact{background:var(--forest);color:var(--white);position:relative;overflow:hidden;}
+.contact::before{
+  content:'';position:absolute;bottom:-30%;left:-10%;width:60%;height:80%;
+  background:radial-gradient(circle,rgba(255,255,255,.06),transparent 70%);
+}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:40px;}}
+.contact-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:26px;padding:44px;backdrop-filter:blur(10px);
+}
+.contact-card p{color:rgba(255,255,255,.75);margin:16px 0 30px;line-height:1.7;}
+.wa-btn{
+  display:flex;align-items:center;gap:16px;background:#25D366;color:#fff;
+  padding:20px 26px;border-radius:18px;font-weight:700;font-size:1.05rem;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+  box-shadow:0 20px 40px -16px rgba(37,211,102,.55);
+}
+.wa-btn:hover{transform:translateY(-3px) scale(1.02);}
+.wa-btn svg{width:30px;height:30px;flex-shrink:0;}
+.wa-btn .small{display:block;font-size:.72rem;font-weight:500;opacity:.85;margin-bottom:2px;}
+.contact-info{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap;}
+.info-pill{display:flex;align-items:center;gap:10px;font-size:.85rem;color:rgba(255,255,255,.75);}
+.info-pill svg{width:18px;height:18px;color:var(--gold-soft);}
+.map-box{
+  border-radius:26px;overflow:hidden;height:420px;position:relative;
+  border:1px solid rgba(255,255,255,.14);
+  background:
+    linear-gradient(135deg, rgba(198,162,77,.12), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 44px),
+    var(--forest-deep);
+}
+.map-pin{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);
+  display:flex;flex-direction:column;align-items:center;
+}
+.map-pin svg{width:46px;height:46px;color:var(--gold);filter:drop-shadow(0 10px 16px rgba(0,0,0,.4));}
+.map-pin .pulse{
+  width:14px;height:14px;border-radius:50%;background:rgba(198,162,77,.5);
+  margin-top:-6px;animation:pulse 2s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(1);opacity:.7;}100%{transform:scale(3.4);opacity:0;}}
+.map-label{
+  position:absolute;bottom:22px;left:22px;right:22px;
+  background:rgba(14,40,32,.7);backdrop-filter:blur(6px);
+  border-radius:14px;padding:16px 18px;font-size:.82rem;color:rgba(255,255,255,.8);
+  border:1px solid rgba(255,255,255,.1);
+}
+
+/* ===== FOOTER ===== */
+footer{background:var(--forest-deep);color:rgba(255,255,255,.7);padding:80px 0 30px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.09);}
+@media(max-width:768px){.foot-grid{grid-template-columns:1fr 1fr;}}
+.foot-logo{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--white);}
+.foot-grid p{font-size:.88rem;line-height:1.7;margin-top:16px;max-width:32ch;color:rgba(255,255,255,.55);}
+.foot-col h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px;}
+.foot-col li{margin-bottom:12px;font-size:.9rem;}
+.foot-col a:hover{color:var(--gold-soft);}
+.foot-social{display:flex;gap:12px;margin-top:20px;}
+.foot-social a{
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;transition:.4s var(--ease);
+}
+.foot-social a:hover{background:var(--gold);border-color:var(--gold);color:var(--forest-deep);}
+.foot-social svg{width:16px;height:16px;}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;font-size:.78rem;flex-wrap:wrap;gap:12px;color:rgba(255,255,255,.4);}
+
+/* WhatsApp float */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:900;
+  width:64px;height:64px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 34px -10px rgba(37,211,102,.7);
+  animation:float 3.4s ease-in-out infinite;
+  transition:transform .35s var(--ease);
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:30px;height:30px;color:#fff;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+.wa-float::before{
+  content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.4);
+  animation:pulse 2.4s ease-out infinite;
+}
+
+/* Back to top */
+.top-btn{
+  position:fixed;bottom:28px;left:28px;z-index:900;
+  width:50px;height:50px;border-radius:50%;
+  background:var(--forest-deep);color:var(--gold-soft);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateY(14px);
+  transition:.4s var(--ease);box-shadow:0 14px 26px -10px rgba(0,0,0,.4);
+}
+.top-btn.show{opacity:1;visibility:visible;transform:translateY(0);}
+.top-btn svg{width:20px;height:20px;}
+@media(max-width:640px){.top-btn{display:none;}}
+
+.section-label-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;}
+.section-label-row p.lede{max-width:42ch;color:#6b6656;font-size:1rem;line-height:1.65;margin-top:14px;}
+.dark .section-label-row p.lede{color:rgba(255,255,255,.62);}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="loader"><div class="loader-mark">Costa Jardinagem</div></div>
+
+<!-- NAVBAR -->
+<header id="header">
+  <div class="container nav-inner">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8 6 5 9 5 13a7 7 0 0014 0c0-4-3-7-7-11z" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M12 22V13" stroke="currentColor" stroke-width="1.4"/></svg>
+      Costa Jardinagem
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contato" class="nav-cta">Orçamento Grátis</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="leaf-field" id="leafField"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Paisagismo &amp; Jardinagem em São Paulo</div>
+    <h1>Cuidando do seu jardim com excelência.</h1>
+    <p>Paisagismo, manutenção de jardins, poda de árvores e soluções completas para transformar qualquer espaço em um refúgio verde.</p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn btn-primary">
+        Solicitar Orçamento
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://wa.me/5511984763183" target="_blank" rel="noopener" class="btn btn-ghost">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.12L2 22l5.13-1.53a9.9 9.9 0 004.9 1.28h.01c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.38 1.3-1.9 1.36-.5.06-1.02.29-3.42-.72-2.9-1.22-4.75-4.16-4.9-4.36-.14-.2-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.3.48-.14.17-.3.38-.43.5-.14.14-.29.29-.13.57.16.28.72 1.19 1.55 1.92 1.06.95 1.96 1.24 2.24 1.38.28.14.45.12.62-.07.17-.2.72-.84.92-1.13.19-.28.38-.24.64-.14.26.1 1.64.78 1.92.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Role</span><div class="line"></div></div>
+</section>
+
+<!-- SOBRE -->
+<section class="about section-pad" id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=1400&auto=format&fit=crop" alt="Jardim bem cuidado pela equipe Costa Jardinagem" loading="lazy">
+        </div>
+        <div class="about-badge">
+          <div class="num" data-count="14">0</div>
+          <div class="lbl">Anos transformando jardins em São Paulo</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow reveal">Sobre nós</div>
+        <h2 class="headline reveal">Uma relação de <em>cuidado</em> com cada jardim que tocamos.</h2>
+        <p class="reveal">A Costa Jardinagem nasceu de uma convicção simples: um jardim bem cuidado muda a forma como se vive um espaço. O que começou com pequenos projetos residenciais se tornou, ao longo dos anos, uma equipe completa de paisagismo — dedicada a entender o terreno, o clima e a rotina de cada cliente antes de erguer o primeiro canteiro.</p>
+        <p class="reveal">Hoje atendemos residências, condomínios e empresas em toda a Grande São Paulo, unindo técnica de jardinagem, sensibilidade paisagística e um padrão de acabamento que não abre mão de detalhe algum. Cada projeto carrega a mesma promessa: verde que dura, cresce e continua bonito muito depois da nossa última visita.</p>
+        <div class="stat-row reveal-stagger">
+          <div class="stat"><div class="n"><span data-count="14">0</span><span class="plus">+</span></div><div class="l">Anos de experiência</div></div>
+          <div class="stat"><div class="n"><span data-count="480">0</span><span class="plus">+</span></div><div class="l">Jardins transformados</div></div>
+          <div class="stat"><div class="n"><span data-count="97">0</span><span class="plus">%</span></div><div class="l">Clientes satisfeitos</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services section-pad" id="servicos">
+  <div class="container">
+    <div class="section-label-row">
+      <div>
+        <div class="eyebrow reveal">Serviços</div>
+        <h2 class="headline reveal">Tudo o que o seu jardim<br><em>precisa</em>, em um só lugar.</h2>
+      </div>
+      <p class="lede reveal">Da concepção do paisagismo à manutenção contínua — cuidamos de cada etapa com a mesma atenção ao detalhe.</p>
+    </div>
+
+    <div class="bento reveal-stagger">
+      <div class="bcard big">
+        <span class="tag">Projeto</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h3>Paisagismo</h3>
+          <p>Projetos autorais que unem estética, funcionalidade e o clima da sua região — do conceito à execução completa.</p>
+        </div>
+      </div>
+      <div class="bcard">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M4 12h16M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <div><h3>Manutenção de Jardins</h3><p>Visitas periódicas que mantêm cada canteiro saudável o ano inteiro.</p></div>
+      </div>
+      <div class="bcard">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 20h16M6 20V10l6-6 6 6v10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><h3>Corte de Grama</h3><p>Gramados uniformes e bem definidos, com equipamento profissional.</p></div>
+      </div>
+      <div class="bcard wide">
+        <span class="tag">Especialidade</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 22V12M12 12c-4 0-7-3-7-7 4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <div><h3>Poda de Árvores</h3><p>Poda técnica e segura, respeitando a saúde e o formato natural de cada espécie.</p></div>
+      </div>
+      <div class="bcard">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 3c2 3 4 5 4 8a4 4 0 01-8 0c0-3 2-5 4-8z" stroke="currentColor" stroke-width="1.4"/><path d="M12 15v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <div><h3>Plantio</h3><p>Escolha e plantio de espécies certas para cada solo e insolação.</p></div>
+      </div>
+      <div class="bcard">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M3 3l18 18M9 9l6 6M14 4l6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <div><h3>Limpeza de Terrenos</h3><p>Preparamos o terreno para novos projetos com agilidade e segurança.</p></div>
+      </div>
+      <div class="bcard">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M3 12l9-9 9 9M5 10v10h14V10" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <div><h3>Jardim Residencial</h3><p>Espaços privados pensados para o dia a dia da sua família.</p></div>
+      </div>
+      <div class="bcard">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <div><h3>Jardim Comercial</h3><p>Áreas verdes que elevam a primeira impressão do seu negócio.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="gallery section-pad" id="galeria">
+  <div class="container">
+    <div class="eyebrow reveal">Galeria</div>
+    <h2 class="headline reveal">Alguns jardins que <em>ganharam vida</em>.</h2>
+
+    <div class="masonry reveal">
+      <figure><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1000&auto=format&fit=crop" loading="lazy" alt="Jardim paisagístico"><figcaption>Paisagismo residencial</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1000&auto=format&fit=crop" loading="lazy" alt="Área verde"><figcaption>Área verde comercial</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1000&auto=format&fit=crop" loading="lazy" alt="Canteiros floridos"><figcaption>Composição de canteiros</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=1000&auto=format&fit=crop" loading="lazy" alt="Manutenção de gramado"><figcaption>Manutenção de gramado</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?q=80&w=1000&auto=format&fit=crop" loading="lazy" alt="Jardim ao entardecer"><figcaption>Projeto ao entardecer</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1000&auto=format&fit=crop" loading="lazy" alt="Jardim exuberante"><figcaption>Paisagismo exuberante</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE ESCOLHER -->
+<section class="why section-pad">
+  <div class="container">
+    <div class="eyebrow reveal">Por que a Costa Jardinagem</div>
+    <h2 class="headline reveal">Detalhe, técnica e <em>compromisso</em> em cada visita.</h2>
+
+    <div class="feature-grid reveal-stagger">
+      <div class="fcard">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Atendimento rápido</h3>
+        <p>Respondemos e agendamos visitas com agilidade, sem enrolação.</p>
+      </div>
+      <div class="fcard">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Equipe especializada</h3>
+        <p>Profissionais treinados em paisagismo, poda e manejo de plantas.</p>
+      </div>
+      <div class="fcard">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Orçamento gratuito</h3>
+        <p>Avaliação sem custo e sem compromisso antes de começar.</p>
+      </div>
+      <div class="fcard">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Qualidade garantida</h3>
+        <p>Padrão de acabamento revisado em cada etapa do serviço.</p>
+      </div>
+      <div class="fcard">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Atendimento personalizado</h3>
+        <p>Cada projeto é pensado para o seu espaço e sua rotina.</p>
+      </div>
+      <div class="fcard">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Excelente acabamento</h3>
+        <p>Atenção aos mínimos detalhes, do plantio à limpeza final.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testi section-pad" id="depoimentos">
+  <div class="container">
+    <div class="eyebrow reveal">Depoimentos</div>
+    <h2 class="headline reveal">Quem já transformou o<br><em>jardim</em> com a gente.</h2>
+
+    <div class="testi-track reveal-stagger">
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <p>"O paisagismo ficou exatamente como eu tinha imaginado — e melhor. Equipe pontual e muito cuidadosa com cada planta."</p>
+        <div class="who"><div class="avatar">R</div><div><div class="name">Renata Alves</div><div class="loc">Morumbi, São Paulo</div></div></div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <p>"Contratamos para a manutenção mensal do condomínio e a diferença apareceu já no primeiro mês. Recomendo demais."</p>
+        <div class="who"><div class="avatar">M</div><div><div class="name">Marcelo Torres</div><div class="loc">Alphaville, Barueri</div></div></div>
+      </div>
+      <div class="tcard">
+        <div class="stars">★★★★★</div>
+        <p>"Poda de árvores feita com muito critério técnico. Sensação de segurança do início ao fim do serviço."</p>
+        <div class="who"><div class="avatar">C</div><div><div class="name">Camila Duarte</div><div class="loc">Jardins, São Paulo</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section-pad" id="faq">
+  <div class="container">
+    <div class="eyebrow reveal">Perguntas frequentes</div>
+    <h2 class="headline reveal">Ainda com <em>dúvidas</em>?</h2>
+
+    <div class="faq-wrap reveal">
+      <div class="facc open">
+        <button class="facc-q"><span>Como funciona o orçamento gratuito?</span><span class="plus"></span></button>
+        <div class="facc-a"><p>Visitamos o local (ou avaliamos por fotos e vídeo, quando aplicável), entendemos o que você precisa e enviamos uma proposta detalhada sem nenhum custo ou compromisso.</p></div>
+      </div>
+      <div class="facc">
+        <button class="facc-q"><span>Vocês atendem residências e empresas?</span><span class="plus"></span></button>
+        <div class="facc-a"><p>Sim. Atendemos residências, condomínios, escritórios e áreas comerciais em toda a Grande São Paulo, com planos de manutenção sob medida para cada tipo de espaço.</p></div>
+      </div>
+      <div class="facc">
+        <button class="facc-q"><span>Com que frequência é feita a manutenção?</span><span class="plus"></span></button>
+        <div class="facc-a"><p>Depende do jardim e da estação do ano. Definimos juntos a periodicidade ideal — semanal, quinzenal ou mensal — durante a visita de avaliação.</p></div>
+      </div>
+      <div class="facc">
+        <button class="facc-q"><span>É preciso estar em casa durante o serviço?</span><span class="plus"></span></button>
+        <div class="facc-a"><p>Não é obrigatório. Muitos clientes combinam o acesso com antecedência e recebem fotos do serviço concluído pelo WhatsApp.</p></div>
+      </div>
+      <div class="facc">
+        <button class="facc-q"><span>Vocês indicam as plantas ideais para o meu terreno?</span><span class="plus"></span></button>
+        <div class="facc-a"><p>Sim, é parte do nosso trabalho. Avaliamos solo, insolação e clima da região para recomendar as espécies com melhor desenvolvimento no seu espaço.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact section-pad" id="contato">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow dark">Contato</div>
+        <h2 class="headline">Vamos cuidar do seu<br><em style="color:var(--gold-soft)">jardim</em> juntos.</h2>
+        <div class="contact-card" style="margin-top:36px;">
+          <div class="eyebrow dark" style="margin-bottom:0;">Fale agora</div>
+          <p>Chame no WhatsApp e receba um orçamento gratuito para o seu jardim.</p>
+          <a href="https://wa.me/5511984763183" target="_blank" rel="noopener" class="wa-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.12L2 22l5.13-1.53a9.9 9.9 0 004.9 1.28h.01c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.38 1.3-1.9 1.36-.5.06-1.02.29-3.42-.72-2.9-1.22-4.75-4.16-4.9-4.36-.14-.2-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.3.48-.14.17-.3.38-.43.5-.14.14-.29.29-.13.57.16.28.72 1.19 1.55 1.92 1.06.95 1.96 1.24 2.24 1.38.28.14.45.12.62-.07.17-.2.72-.84.92-1.13.19-.28.38-.24.64-.14.26.1 1.64.78 1.92.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+            <span><span class="small">Fale conosco no</span>(11) 98476-3183</span>
+          </a>
+          <div class="contact-info">
+            <div class="info-pill"><svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.68 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.5"/></svg> (11) 98476-3183</div>
+            <div class="info-pill"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4.5 8-11.8A8 8 0 004 10.2C4 17.5 12 22 12 22z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.5"/></svg> Grande São Paulo</div>
+            <div class="info-pill"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Seg–Sáb, 8h–18h</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-box reveal">
+        <div class="map-pin">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          <div class="pulse"></div>
+        </div>
+        <div class="map-label">Atendimento em toda a Grande São Paulo — envie sua localização pelo WhatsApp para confirmarmos a cobertura.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Costa Jardinagem</div>
+        <p>Paisagismo, manutenção de jardins e poda de árvores com um padrão de acabamento que não abre mão do detalhe.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
+          <a href="https://wa.me/5511984763183" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.12L2 22l5.13-1.53a9.9 9.9 0 004.9 1.28h.01c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M14 9h3V6h-3a4 4 0 00-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Paisagismo</a></li>
+          <li><a href="#servicos">Manutenção de Jardins</a></li>
+          <li><a href="#servicos">Poda de Árvores</a></li>
+          <li><a href="#servicos">Jardim Comercial</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5511984763183" target="_blank" rel="noopener">(11) 98476-3183</a></li>
+          <li><a href="#contato">Orçamento gratuito</a></li>
+          <li>Grande São Paulo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Costa Jardinagem. Todos os direitos reservados.</span>
+      <span>Feito com cuidado, do início ao fim.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5511984763183" target="_blank" rel="noopener" class="wa-float" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.12L2 22l5.13-1.53a9.9 9.9 0 004.9 1.28h.01c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.38 1.3-1.9 1.36-.5.06-1.02.29-3.42-.72-2.9-1.22-4.75-4.16-4.9-4.36-.14-.2-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.3.48-.14.17-.3.38-.43.5-.14.14-.29.29-.13.57.16.28.72 1.19 1.55 1.92 1.06.95 1.96 1.24 2.24 1.38.28.14.45.12.62-.07.17-.2.72-.84.92-1.13.19-.28.38-.24.64-.14.26.1 1.64.78 1.92.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+</a>
+<button class="top-btn" id="topBtn" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+// Loader
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'),500);
+});
+
+// Scroll progress + navbar state + back to top
+const header=document.getElementById('header');
+const progress=document.getElementById('progress');
+const topBtn=document.getElementById('topBtn');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const scrolled=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  progress.style.width=scrolled+'%';
+  header.classList.toggle('scrolled', h.scrollTop>40);
+  topBtn.classList.toggle('show', h.scrollTop>600);
+},{passive:true});
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// Mobile nav
+const navToggle=document.getElementById('navToggle');
+const navLinks=document.getElementById('navLinks');
+navToggle.addEventListener('click',()=>{
+  navLinks.classList.toggle('open');
+  navToggle.classList.toggle('active');
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// Scroll reveal
+const revealEls=document.querySelectorAll('.reveal, .reveal-stagger');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  });
+},{threshold:.15});
+revealEls.forEach(el=>io.observe(el));
+
+// Animated counters
+const counters=document.querySelectorAll('[data-count]');
+const cio=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=+el.getAttribute('data-count');
+      let cur=0;
+      const dur=1600;
+      const start=performance.now();
+      function tick(now){
+        const p=Math.min((now-start)/dur,1);
+        const eased=1-Math.pow(1-p,3);
+        cur=Math.round(target*eased);
+        el.textContent=cur;
+        if(p<1)requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      cio.unobserve(el);
+    }
+  });
+},{threshold:.5});
+counters.forEach(el=>cio.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.facc-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const answer=item.querySelector('.facc-a');
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.facc').forEach(f=>{
+      f.classList.remove('open');
+      f.querySelector('.facc-a').style.maxHeight=null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      answer.style.maxHeight=answer.scrollHeight+'px';
+    }
+  });
+});
+// init open item height
+window.addEventListener('load',()=>{
+  const openItem=document.querySelector('.facc.open .facc-a');
+  if(openItem)openItem.style.maxHeight=openItem.scrollHeight+'px';
+});
+
+// Floating leaves generator
+const leafField=document.getElementById('leafField');
+const leafSVG=`<svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8 6 5 9 5 13a7 7 0 0014 0c0-4-3-7-7-11z" fill="rgba(220,192,135,0.5)"/></svg>`;
+for(let i=0;i<14;i++){
+  const leaf=document.createElement('div');
+  leaf.className='leaf';
+  leaf.innerHTML=leafSVG;
+  const size=10+Math.random()*16;
+  leaf.style.width=size+'px';
+  leaf.style.height=size+'px';
+  leaf.style.left=Math.random()*100+'%';
+  leaf.style.animationDuration=(14+Math.random()*14)+'s';
+  leaf.style.animationDelay=(Math.random()*14)+'s';
+  leafField.appendChild(leaf);
+}
+
+// Smooth anchor offset for fixed header
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const id=this.getAttribute('href');
+    if(id.length>1){
+      const target=document.querySelector(id);
+      if(target){
+        e.preventDefault();
+        const y=target.getBoundingClientRect().top+window.pageYOffset-70;
+        window.scrollTo({top:y,behavior:'smooth'});
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
